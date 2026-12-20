@@ -14,6 +14,24 @@ $logo->setSize(24);
 echo $logo;
 ```
 
+### Merk
+
+Standaard worden de groene deJade-kleuren van deIdee gebruikt. Kies
+`denous` voor de gouden, willekeurige deHalo-kleuren van deNous:
+
+```php
+$logo = new deidee\DeLogo('deNous', ['brand' => 'denous']);
+echo $logo;
+```
+
+Het merk is ook in te stellen met `$logo->setBrand('denous')` vóór het
+renderen. Met `deidee` kies je weer de oorspronkelijke deJade-kleuren.
+Het letterbeeld, de semi-transparantie en bestaande datumgebonden
+kleurvariaties blijven ongewijzigd.
+
+Dezelfde merkoptie is beschikbaar in de oudere SVG-, GD- en
+ImageMagick-implementaties.
+
 ## Implementatie
 
 ### Bitmapversie met witte achtergrond

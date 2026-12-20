@@ -3,10 +3,14 @@ declare(strict_types = 1);
 
 namespace deidee;
 
+require_once __DIR__ . '/BrandPalette.php';
+
 require_once dirname(__DIR__) . '/data/chars.php';
 
 class Delogo
 {
+    use BrandPalette;
+
     const HEIGHT_MULTIPLIER = 11;
     const ROWS = 9;
     const VENDOR = 'deidee';
@@ -15,6 +19,7 @@ class Delogo
 
     private $c = []; // Collection of characters.
     private $im;
+    private $im2;
     private $cols;
     private $rows;
     private $height = 300;
@@ -32,6 +37,7 @@ class Delogo
         global $c;
 
         $this->c = $c;
+        $this->setBrand($settings['brand'] ?? 'deidee');
 
         // Set the text.
         $this->setText($str);
@@ -50,15 +56,6 @@ class Delogo
     public function addWidth($width)
     {
         $this->setWidth($this->width + $width);
-    }
-
-    public function deJade()
-    {
-        $r = mt_rand(0, 127);
-        $g = mt_rand(127, 255);
-        $b = mt_rand(0, 191);
-
-        return "rgba($r, $g, $b, .5)";
     }
 
     public function display()
@@ -102,13 +99,11 @@ class Delogo
                     // If the pixel is "true", paint it.
                     if($pixel === 1) {
                         // Brand it.
-                        $r = mt_rand(0, 127);
-                        $g = mt_rand(127, 255);
-                        $b = mt_rand(0, 191);
-                        $jade = imagecolorallocatealpha($this->im, $r, $g, $b, 63);
+                        [$r, $g, $b] = $this->brandChannels();
+                        $color = imagecolorallocatealpha($this->im, $r, $g, $b, 63);
                         $x2 = $this->x + $this->size + mt_rand(-1, 2);
                         $y2 = $this->y + $this->size + mt_rand(-1, 2);
-                        imagefilledrectangle($this->im, $this->x, $this->y, $x2, $y2, $jade);
+                        imagefilledrectangle($this->im, $this->x, $this->y, $x2, $y2, $color);
                         // Counted.
                         $this->ones++;
                     } elseif($pixel === 0) {

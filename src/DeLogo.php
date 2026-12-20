@@ -3,6 +3,8 @@ declare(strict_types = 1);
 
 namespace deidee;
 
+require_once __DIR__ . '/BrandPalette.php';
+
 use SVG\Nodes\Shapes\SVGRect as SVGRect;
 use SVG\Nodes\Structures\SVGGroup;
 use SVG\Nodes\Texts\SVGDesc;
@@ -10,6 +12,8 @@ use SVG\SVG as SVG;
 
 class DeLogo
 {
+    use BrandPalette;
+
     const DEFAULT_SIZE = 24;
     const DEFAULT_TYPE = 'svg';
     const HEIGHT_MULTIPLIER = 11;
@@ -50,6 +54,7 @@ class DeLogo
         $this->c = $c;
 
         $this->date = new \DateTime;
+        $this->selectBrand($settings['brand'] ?? 'deidee');
 
         // Set the text.
         $this->setText($str);
@@ -58,6 +63,8 @@ class DeLogo
     public function setText($str = '')
     {
         $this->text = $str;
+        $this->ones = 0;
+        $this->zeros = 0;
 
         // Reset the height.
         $this->setHeight($this->size * self::HEIGHT_MULTIPLIER);
@@ -231,10 +238,17 @@ class DeLogo
         return $this->zeros;
     }
 
+    public function setBrand(string $brand): void
+    {
+        $this->selectBrand($brand);
+        $this->populatePalette();
+    }
+
     protected function populatePalette()
     {
+        $this->palette = [];
         for($i = 0; $i <= $this->ones; $i++) {
-            $this->palette[] = $this->deJade();
+            $this->palette[] = $this->brandColor();
         }
 
         if($this->date->format('n') == 10) {
@@ -283,15 +297,6 @@ class DeLogo
 
                 echo $this;
         endswitch;
-    }
-
-    public function deJade()
-    {
-        $r = mt_rand(0, 127);
-        $g = mt_rand(127, 255);
-        $b = mt_rand(0, 191);
-
-        return "rgba($r, $g, $b, .5)";
     }
 }
 
