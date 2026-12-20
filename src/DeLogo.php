@@ -282,7 +282,7 @@ class DeLogo
         $this->build();
 
         switch($this->type):
-            case self::DEFAULT_TYPE;
+            case self::DEFAULT_TYPE:
             default:
                 return $this->image->toXMLString($this->standalone);
         endswitch;
