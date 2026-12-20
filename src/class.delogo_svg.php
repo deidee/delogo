@@ -3,6 +3,8 @@ declare(strict_types = 1);
 
 namespace deidee;
 
+require_once __DIR__ . '/BrandPalette.php';
+
 require_once dirname(__DIR__) . '/vendor/autoload.php';
 require_once dirname(__DIR__) . '/data/chars.php';
 
@@ -14,6 +16,8 @@ use SVG\SVG as SVG;
 
 class Delogo
 {
+    use BrandPalette;
+
     const HEIGHT_MULTIPLIER = 11;
     const ROWS = 9;
     const VENDOR = 'deidee';
@@ -42,6 +46,7 @@ class Delogo
         global $c;
 
         $this->c = $c;
+        $this->setBrand($settings['brand'] ?? 'deidee');
 
         // Set the text.
         $this->setText($str);
@@ -63,15 +68,6 @@ class Delogo
     {
         $this->width += $width;
         $this->doc->setWidth($this->width);
-    }
-
-    public function deJade()
-    {
-        $r = mt_rand(0, 127);
-        $g = mt_rand(127, 255);
-        $b = mt_rand(0, 191);
-
-        return "rgba($r, $g, $b, .5)";
     }
 
     public function display()
@@ -122,7 +118,7 @@ class Delogo
                     if($pixel === 1) {
                         $rect = new SVGRect($this->x, $this->y, $this->size + mt_rand(0, 3), $this->size + mt_rand(0, 3));
                         // Brand it.
-                        $rect->setStyle('fill', $this->deJade());
+                        $rect->setStyle('fill', $this->brandColor());
                         $g->addChild($rect);
                         // Counted.
                         $this->ones++;
